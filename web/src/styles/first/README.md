@@ -3,7 +3,7 @@
 本目录将 kreeper第一设计系统适配到 authentik 现有 Lit / PatternFly 结构。设计规范入口为本机 `kreeper-first-design-system/SKILL.md`；Agent 维护规则见根 `AGENTS.md`。不复制青舟业务组件或接入其账号服务。
 
 - `tokens.css`：四种中英字体角色、数字字族、白/浅灰嵌套表面、Apple 语义色、几何与 PF token 桥接；保留现有主题选择。
-- `fonts.css`：自托管 Fraunces、Source Han Serif SC、Inter、Resource Han Rounded CN 与 Courier Prime，许可证随 `src/assets/fonts/first/` 提供。
+- `fonts.css`：自托管 Fraunces、Source Han Serif SC、Inter、IBM Plex Sans SC 与 Courier Prime，许可证随 `src/assets/fonts/first/` 提供。
 - `components.css`：文档和每个 `AKElement` 的共享视觉规则。Shadow DOM 内置组件 CSS 之后加载，部署方品牌覆盖仍通过原机制应用。
 - `document.css`：文档字体、底色、原生纵向滚动及桌面 16px 槽位。
 - `flow-host.css`：SSR 保留的 `ak-flow-executor.pf-c-login` 仅作为宿主，内部认证网格负责布局。此小型适配不分层，以兼容独立预览中未分层的 PF Login CSS。

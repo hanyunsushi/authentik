@@ -1,3 +1,8 @@
+import {
+    authenticatorWebauthnDeviceTypesListProvider,
+    stagesProvider,
+    stagesSelector,
+} from "./AuthenticatorValidateStageFormHelpers.js";
 import "#elements/ak-checkbox-group/ak-checkbox-group";
 import "#elements/ak-dual-select/ak-dual-select-dynamic-selected-provider";
 import "#elements/ak-dual-select/ak-dual-select-provider";
@@ -6,15 +11,11 @@ import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/Radio";
 import "#elements/utils/TimeDeltaHelp";
 import "#components/ak-text-input";
-import {
-    authenticatorWebauthnDeviceTypesListProvider,
-    stagesProvider,
-    stagesSelector,
-} from "./AuthenticatorValidateStageFormHelpers.js";
 
 import { aki } from "#common/api/client";
 
 import { DataProvision, DualSelectPair } from "#elements/ak-dual-select/types";
+import { menuSelect } from "#elements/forms/menuSelect";
 
 import { AKLabel } from "#components/ak-label";
 
@@ -171,6 +172,8 @@ export class AuthenticatorValidateStageForm extends BaseStageForm<AuthenticatorV
                         name="notConfiguredAction"
                     >
                         <select
+                            ${menuSelect()}
+                            data-testid="AuthenticatorValidateStageForm-select-1"
                             class="pf-c-form-control"
                             @change=${(ev: Event) => {
                                 const target = ev.target as HTMLSelectElement;

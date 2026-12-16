@@ -1,11 +1,12 @@
+import PFDescriptionList from "@patternfly/patternfly/components/DescriptionList/description-list.css";
 import "#elements/buttons/SpinnerButton/index";
 import "#components/ak-textarea-input";
-import PFDescriptionList from "@patternfly/patternfly/components/DescriptionList/description-list.css";
 
 import { aki } from "#common/api/client";
 import { MessageLevel } from "#common/messages";
 
 import { Form } from "#elements/forms/Form";
+import { menuSelect } from "#elements/forms/menuSelect";
 import { showMessage } from "#elements/messages/MessageContainer";
 
 import { type DescriptionPair, renderDescriptionList } from "#components/DescriptionList";
@@ -141,7 +142,11 @@ export class InvitationSendEmailForm extends Form<InvitationSendEmailRequestWith
             >
             </ak-textarea-input>
             <ak-form-element-horizontal label=${msg("Template")} required name="template">
-                <select class="pf-c-form-control">
+                <select
+                    ${menuSelect()}
+                    data-testid="InvitationSendEmailForm-select-1"
+                    class="pf-c-form-control"
+                >
                     ${this.availableTemplates?.map((template) => {
                         return html`<option
                             value=${template.name}

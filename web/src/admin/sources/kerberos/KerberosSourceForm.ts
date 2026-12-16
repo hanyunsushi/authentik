@@ -1,3 +1,4 @@
+import { propertyMappingsProvider, propertyMappingsSelector } from "./KerberosSourceFormHelpers.js";
 import "#components/ak-secret-text-input";
 import "#components/ak-secret-textarea-input";
 import "#components/ak-slug-input";
@@ -10,10 +11,10 @@ import "#elements/ak-dual-select/ak-dual-select-dynamic-selected-provider";
 import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/SearchSelect/index";
-import { propertyMappingsProvider, propertyMappingsSelector } from "./KerberosSourceFormHelpers.js";
 
 import { aki } from "#common/api/client";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { RadioOption } from "#elements/forms/Radio";
 
 import { iconHelperText, placeholderHelperText } from "#admin/helperText";
@@ -149,7 +150,11 @@ export class KerberosSourceForm extends BaseSourceForm<KerberosSource> {
                         required
                         name="userMatchingMode"
                     >
-                        <select class="pf-c-form-control">
+                        <select
+                            ${menuSelect()}
+                            data-testid="KerberosSourceForm-select-1"
+                            class="pf-c-form-control"
+                        >
                             <option
                                 value=${UserMatchingModeEnum.Identifier}
                                 ?selected=${
@@ -202,7 +207,11 @@ export class KerberosSourceForm extends BaseSourceForm<KerberosSource> {
                         required
                         name="groupMatchingMode"
                     >
-                        <select class="pf-c-form-control">
+                        <select
+                            ${menuSelect()}
+                            data-testid="KerberosSourceForm-select-2"
+                            class="pf-c-form-control"
+                        >
                             <option
                                 value=${GroupMatchingModeEnum.Identifier}
                                 ?selected=${

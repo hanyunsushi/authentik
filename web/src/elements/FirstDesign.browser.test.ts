@@ -1,3 +1,4 @@
+import PFGlobals from "@patternfly/patternfly/base/patternfly-globals.css" with { type: "bundled-text" };
 import "#elements/buttons/SpinnerButton/index";
 import "#elements/PageScrollbar";
 import "#elements/Tooltip";
@@ -8,7 +9,7 @@ import "#elements/cards/AggregateCard";
 import "#components/ak-switch-input";
 import "#elements/EmptyState";
 import "#user/LibraryPage/ak-library-application-empty-list";
-import PFGlobals from "@patternfly/patternfly/base/patternfly-globals.css" with { type: "bundled-text" };
+
 import PFVariables from "@patternfly/patternfly/base/patternfly-variables.css" with { type: "bundled-text" };
 import PFButton from "@patternfly/patternfly/components/Button/button.css";
 import PFDropdown from "@patternfly/patternfly/components/Dropdown/dropdown.css";
@@ -16,6 +17,7 @@ import PFFormControl from "@patternfly/patternfly/components/FormControl/form-co
 import PFSwitch from "@patternfly/patternfly/components/Switch/switch.css";
 
 import { AKElement } from "#elements/Base";
+import { menuSelect } from "#elements/forms/menuSelect";
 
 import { CardMenu } from "#user/LibraryApplication/CardMenu";
 import { AKLibraryApp } from "#user/LibraryApplication/index";
@@ -35,7 +37,12 @@ class FirstControlsFixture extends AKElement {
     static styles = [PFButton, PFFormControl, PFSwitch];
 
     render() {
-        return html`<button class="pf-c-button pf-m-secondary">Normal</button>
+        return html`<select ${menuSelect()} data-testid="single-select">
+                <option value="first">First</option>
+                <option disabled>Skip</option>
+                <option value="next">Next</option>
+            </select>
+            <button class="pf-c-button pf-m-secondary">Normal</button>
             <a class="pf-c-button pf-m-primary" href="#">Emphasis</a>
             <button class="pf-c-button ak-first-default-arc">Cancel</button>
             <button class="pf-c-button pf-m-danger ak-first-highlight">Confirm</button>
@@ -197,14 +204,14 @@ describe("first design system integration", () => {
         expect(input.getBoundingClientRect().height).toBe(before.height);
         expect(focus.boxShadow).toContain("inset");
         // 浏览器鼠标可能停在前一用例位置；普通及悬浮态都必须保持中性文字。
-        expect(["oklch(0.556 0 0)", "oklch(0.37 0 0)"]).toContain(getComputedStyle(normal).color);
+        expect(["rgb(0, 0, 0)", "oklch(0.37 0 0)"]).toContain(getComputedStyle(normal).color);
         expect(getComputedStyle(normal).boxShadow).not.toContain("inset");
         expect(getComputedStyle(emphasis).boxShadow).toContain("1px");
         expect(getComputedStyle(emphasis).transitionTimingFunction).toContain("ease");
         expect(getComputedStyle(normal, "::after").display).toBe("none");
     });
 
-    it("uses neutral and blue hover surfaces with fixed geometry and current ring widths", async () => {
+    it("keeps text actions transparent and emphasis rings fixed on hover", async () => {
         const fixture = new FirstControlsFixture();
         mounted.push(fixture);
         document.body.append(fixture);
@@ -220,10 +227,21 @@ describe("first design system integration", () => {
             await new Promise((resolve) => setTimeout(resolve, 450));
             const hover = getComputedStyle(button);
             expect(hover.boxShadow).not.toContain("inset");
-            expect(hover.boxShadow).toContain(button.textContent === "Emphasis" ? "2px" : "1px");
             expect(hover.transitionDuration).toContain("0.3s");
-            expect(hover.color).toBe(color);
-            expect(hover.backgroundColor).not.toBe(background);
+
+            if (button.matches(".pf-m-primary, .ak-first-highlight")) {
+                expect(hover.boxShadow).toContain("1px");
+                expect(hover.fontWeight).toBe("500");
+                expect(hover.color).toBe(color);
+                expect(background).toBe("rgb(0, 0, 0)");
+                expect(hover.backgroundColor).not.toBe(background);
+            } else {
+                expect(hover.fontWeight).toBe("400");
+                expect(hover.boxShadow).toBe("none");
+                expect(hover.color).not.toBe(color);
+                expect(hover.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+            }
+
             expect(hover.transform).toBe("none");
             expect(button.getBoundingClientRect().width).toBe(rect.width);
             expect(button.getBoundingClientRect().height).toBe(rect.height);
@@ -371,6 +389,26 @@ describe("first design system integration", () => {
             expect(style.borderTopWidth).toBe(style.borderBottomWidth);
             expect(style.borderTopColor).toBe(style.borderBottomColor);
         }
+    });
+
+    it("uses an anchored listbox while preserving the original field and change event", async () => {
+        const fixture = new FirstControlsFixture();
+        mounted.push(fixture);
+        document.body.append(fixture);
+        await fixture.updateComplete;
+        const root = fixture.shadowRoot!;
+        const select = root.querySelector("select")!;
+        let changes = 0;
+        select.addEventListener("change", () => changes++);
+        select.click();
+        const panel = root.querySelector<HTMLElement>("[role=listbox]")!;
+        expect(panel.matches(":popover-open")).toBe(true);
+        expect(panel.querySelectorAll(":disabled")).toHaveLength(1);
+        panel.querySelectorAll("button")[2].click();
+        expect(select.value).toBe("next");
+        expect(changes).toBe(1);
+        expect(panel.isConnected).toBe(false);
+        expect(root.activeElement).toBe(select);
     });
 
     it("opens an empty-table dropdown outside its clipping container", async () => {

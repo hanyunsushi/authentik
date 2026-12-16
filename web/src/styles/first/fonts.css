@@ -23,27 +23,38 @@
     font-display: swap;
 }
 
+/* 正文 / 按钮：中文依次使用 IBM Plex Sans SC 的四种静态字重。 */
 @font-face {
-    font-family: "Resource Han Rounded CN";
-    src: url("../../assets/fonts/first/brand/ResourceHanRoundedCN-Regular.woff2") format("woff2");
+    font-family: "IBM Plex Sans SC";
+    src: url("../../assets/fonts/first/ibm-plex-sans-sc/IBMPlexSansSC-Regular.woff2")
+        format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Resource Han Rounded CN";
-    src: url("../../assets/fonts/first/brand/ResourceHanRoundedCN-Medium.woff2") format("woff2");
+    font-family: "IBM Plex Sans SC";
+    src: url("../../assets/fonts/first/ibm-plex-sans-sc/IBMPlexSansSC-Medium.woff2") format("woff2");
     font-style: normal;
-    font-weight: 500 600;
+    font-weight: 500;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Resource Han Rounded CN";
-    src: url("../../assets/fonts/first/brand/ResourceHanRoundedCN-Bold.woff2") format("woff2");
+    font-family: "IBM Plex Sans SC";
+    src: url("../../assets/fonts/first/ibm-plex-sans-sc/IBMPlexSansSC-SemiBold.woff2")
+        format("woff2");
     font-style: normal;
-    font-weight: 700 900;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Sans SC";
+    src: url("../../assets/fonts/first/ibm-plex-sans-sc/IBMPlexSansSC-Bold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
     font-display: swap;
 }
 

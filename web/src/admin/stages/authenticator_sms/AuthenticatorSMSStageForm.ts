@@ -1,10 +1,12 @@
+import { aki } from "#common/api/client";
 import "#components/ak-secret-text-input";
 import "#components/ak-switch-input";
 import "#components/ak-text-input";
 import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/Radio";
-import { aki } from "#common/api/client";
+
+import { menuSelect } from "#elements/forms/menuSelect";
 
 import { AKSearchSelect } from "#components/ak-search-select-field";
 
@@ -183,6 +185,8 @@ export class AuthenticatorSMSStageForm extends BaseStageForm<AuthenticatorSMSSta
                 <div class="pf-c-form">
                     <ak-form-element-horizontal label=${msg("Provider")} required name="provider">
                         <select
+                            ${menuSelect()}
+                            data-testid="AuthenticatorSMSStageForm-select-1"
                             class="pf-c-form-control"
                             @change=${(ev: Event) => {
                                 const current = (ev.target as HTMLInputElement).value;

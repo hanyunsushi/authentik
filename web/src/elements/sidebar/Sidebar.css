@@ -166,7 +166,7 @@ nav {
 .motion-sidebar-menu
     :is(.n-menu-item-content--selected, .n-menu-item-content--child-active)
     .n-menu-item-content__icon {
-    color: var(--ak-first-accent);
+    color: var(--ak-first-icon-accent);
 }
 .motion-sidebar-menu .n-menu-item-content-header {
     position: relative;

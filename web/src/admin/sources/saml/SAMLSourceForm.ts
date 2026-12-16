@@ -1,3 +1,4 @@
+import { propertyMappingsProvider, propertyMappingsSelector } from "./SAMLSourceFormHelpers.js";
 import "#components/ak-file-search-input";
 import "#components/ak-slug-input";
 import "#components/ak-text-input";
@@ -7,10 +8,10 @@ import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/Radio";
 import "#elements/utils/TimeDeltaHelp";
-import { propertyMappingsProvider, propertyMappingsSelector } from "./SAMLSourceFormHelpers.js";
 
 import { aki } from "#common/api/client";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import type { SearchSelectChangeEvent } from "#elements/forms/SearchSelect/events";
 
 import { AKCertificateSearch } from "#admin/common/AKCertificateSearch";
@@ -118,7 +119,11 @@ export class SAMLSourceForm extends BaseSourceForm<SAMLSource> {
                 required
                 name="userMatchingMode"
             >
-                <select class="pf-c-form-control">
+                <select
+                    ${menuSelect()}
+                    data-testid="SAMLSourceForm-select-1"
+                    class="pf-c-form-control"
+                >
                     <option
                         value=${UserMatchingModeEnum.Identifier}
                         ?selected=${
@@ -166,7 +171,11 @@ export class SAMLSourceForm extends BaseSourceForm<SAMLSource> {
                 required
                 name="groupMatchingMode"
             >
-                <select class="pf-c-form-control">
+                <select
+                    ${menuSelect()}
+                    data-testid="SAMLSourceForm-select-2"
+                    class="pf-c-form-control"
+                >
                     <option
                         value=${GroupMatchingModeEnum.Identifier}
                         ?selected=${
@@ -311,7 +320,11 @@ export class SAMLSourceForm extends BaseSourceForm<SAMLSource> {
                         required
                         name="nameIdPolicy"
                     >
-                        <select class="pf-c-form-control">
+                        <select
+                            ${menuSelect()}
+                            data-testid="SAMLSourceForm-select-3"
+                            class="pf-c-form-control"
+                        >
                             <option
                                 value=${SAMLNameIDPolicyEnum.UrnOasisNamesTcSaml20NameidFormatPersistent}
                                 ?selected=${

@@ -7,6 +7,7 @@ import {
 import { readPersistedLocale } from "#common/ui/locale/persist";
 import { getBestMatchLocale } from "#common/ui/locale/utils";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { LocaleOptions } from "#elements/locale/utils";
 import { LitFC } from "#elements/types";
 
@@ -60,6 +61,8 @@ export const LocalePrompt: LitFC<LocalePromptProps> = ({
             );
 
             return html`<select
+                ${menuSelect()}
+                data-testid="locale-select-1"
                 class="pf-c-form-control ak-m-capitalize"
                 id=${fieldId}
                 name=${prompt.fieldKey}

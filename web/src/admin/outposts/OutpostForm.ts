@@ -1,13 +1,15 @@
+import { aki } from "#common/api/client";
 import "#elements/CodeMirror";
 import "#elements/ak-dual-select/ak-dual-select-provider";
 import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#components/ak-text-input";
-import { aki } from "#common/api/client";
+
 import { docLink } from "#common/global";
 import { groupBy } from "#common/utils";
 
 import { DataProvider, DualSelectPair } from "#elements/ak-dual-select/types";
+import { menuSelect } from "#elements/forms/menuSelect";
 import { ModelForm } from "#elements/forms/ModelForm";
 import { SearchSelectSource, withQuery } from "#elements/forms/SearchSelect/shared";
 import { PaginatedResponse } from "#elements/table/Table";
@@ -183,6 +185,8 @@ export class OutpostForm extends ModelForm<Outpost, string> {
 
             <ak-form-element-horizontal label=${msg("Type")} required name="type">
                 <select
+                    ${menuSelect()}
+                    data-testid="OutpostForm-select-1"
                     class="pf-c-form-control"
                     @change=${(ev: Event) => {
                         const target = ev.target as HTMLSelectElement;

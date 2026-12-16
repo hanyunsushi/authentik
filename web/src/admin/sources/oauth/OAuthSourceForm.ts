@@ -1,3 +1,4 @@
+import { propertyMappingsProvider, propertyMappingsSelector } from "./OAuthSourceFormHelpers.js";
 import "#components/ak-file-search-input";
 import "#components/ak-radio-input";
 import "#components/ak-secret-textarea-input";
@@ -10,10 +11,10 @@ import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/Radio";
 import "#elements/forms/SearchSelect/index";
-import { propertyMappingsProvider, propertyMappingsSelector } from "./OAuthSourceFormHelpers.js";
 
 import { aki } from "#common/api/client";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { SlottedTemplateResult } from "#elements/types";
 import { ifPreviousValue } from "#elements/utils/properties";
 
@@ -321,7 +322,11 @@ export class OAuthSourceForm extends BaseSourceForm<OAuthSource> {
                 required
                 name="userMatchingMode"
             >
-                <select class="pf-c-form-control">
+                <select
+                    ${menuSelect()}
+                    data-testid="OAuthSourceForm-select-1"
+                    class="pf-c-form-control"
+                >
                     <option
                         value=${UserMatchingModeEnum.Identifier}
                         ?selected=${
@@ -369,7 +374,11 @@ export class OAuthSourceForm extends BaseSourceForm<OAuthSource> {
                 required
                 name="groupMatchingMode"
             >
-                <select class="pf-c-form-control">
+                <select
+                    ${menuSelect()}
+                    data-testid="OAuthSourceForm-select-2"
+                    class="pf-c-form-control"
+                >
                     <option
                         value=${GroupMatchingModeEnum.Identifier}
                         ?selected=${

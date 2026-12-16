@@ -1,11 +1,12 @@
+import { aki } from "#common/api/client";
 import "#components/ak-secret-text-input";
 import "#components/ak-text-input";
 import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/utils/TimeDeltaHelp";
 import "#components/ak-switch-input";
-import { aki } from "#common/api/client";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { SlottedTemplateResult } from "#elements/types";
 
 import { BaseStageForm } from "#admin/stages/BaseStageForm";
@@ -187,7 +188,12 @@ export class EmailStageForm extends BaseStageForm<EmailStage> {
                         />
                     </ak-form-element-horizontal>
                     <ak-form-element-horizontal label=${msg("Template")} required name="template">
-                        <select name="users" class="pf-c-form-control">
+                        <select
+                            ${menuSelect()}
+                            data-testid="EmailStageForm-select-1"
+                            name="users"
+                            class="pf-c-form-control"
+                        >
                             ${this.templates?.map((template) => {
                                 const selected = this.instance?.template === template.name;
 

@@ -1,10 +1,11 @@
+import { aki } from "#common/api/client";
 import "#components/ak-hidden-text-input";
 import "#components/ak-switch-input";
 import "#components/ak-text-input";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/Radio";
-import { aki } from "#common/api/client";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { ModelForm } from "#elements/forms/ModelForm";
 
 import { AKSearchSelect } from "#components/ak-search-select-field";
@@ -205,7 +206,12 @@ export class TransportForm extends ModelForm<NotificationTransport, string> {
                 label=${msg("Email Template")}
                 name="emailTemplate"
             >
-                <select name="users" class="pf-c-form-control">
+                <select
+                    ${menuSelect()}
+                    data-testid="TransportForm-select-1"
+                    name="users"
+                    class="pf-c-form-control"
+                >
                     ${this.templates?.map((template) => {
                         const selected =
                             this.instance?.emailTemplate === template.name ||

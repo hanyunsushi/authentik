@@ -1,7 +1,9 @@
+import { aki } from "#common/api/client";
 import "#components/ak-text-input";
 import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
-import { aki } from "#common/api/client";
+
+import { menuSelect } from "#elements/forms/menuSelect";
 
 import { AKFlowSearch } from "#admin/common/ak-flow-search/AKFlowSearch";
 import { BaseStageForm } from "#admin/stages/BaseStageForm";
@@ -67,7 +69,12 @@ export class AuthenticatorTOTPStageForm extends BaseStageForm<AuthenticatorTOTPS
             <ak-form-group open label="${msg("Stage-specific settings")}">
                 <div class="pf-c-form">
                     <ak-form-element-horizontal label=${msg("Digits")} required name="digits">
-                        <select name="users" class="pf-c-form-control">
+                        <select
+                            ${menuSelect()}
+                            data-testid="AuthenticatorTOTPStageForm-select-1"
+                            name="users"
+                            class="pf-c-form-control"
+                        >
                             <option
                                 value="${DigitsEnum._6}"
                                 ?selected=${this.instance?.digits === DigitsEnum._6}

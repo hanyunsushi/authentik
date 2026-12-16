@@ -1,3 +1,4 @@
+import { propertyMappingsProvider, propertyMappingsSelector } from "./LDAPSourceFormHelpers.js";
 import "#components/ak-secret-text-input";
 import "#components/ak-slug-input";
 import "#components/ak-radio-input";
@@ -5,10 +6,10 @@ import "#components/ak-switch-input";
 import "#elements/ak-dual-select/ak-dual-select-dynamic-selected-provider";
 import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
-import { propertyMappingsProvider, propertyMappingsSelector } from "./LDAPSourceFormHelpers.js";
 
 import { aki } from "#common/api/client";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { RadioOption } from "#elements/forms/Radio";
 
 import { AKSearchSelect } from "#components/ak-search-select-field";
@@ -168,7 +169,11 @@ export class LDAPSourceForm extends BaseSourceForm<LDAPSource> {
                         required
                         name="serviceBindMethod"
                     >
-                        <select class="pf-c-form-control">
+                        <select
+                            ${menuSelect()}
+                            data-testid="LDAPSourceForm-select-1"
+                            class="pf-c-form-control"
+                        >
                             <option
                                 value=${ServiceBindMethodEnum.Simple}
                                 ?selected=${

@@ -1,3 +1,4 @@
+import { propertyMappingsProvider, propertyMappingsSelector } from "./SAMLProviderFormHelpers.js";
 import "#components/ak-text-input";
 import "#components/ak-radio-input";
 import "#components/ak-switch-input";
@@ -7,7 +8,7 @@ import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/Radio";
 import "#elements/forms/SearchSelect/index";
 import "#elements/utils/TimeDeltaHelp";
-import { propertyMappingsProvider, propertyMappingsSelector } from "./SAMLProviderFormHelpers.js";
+
 import {
     availableHashes,
     DEFAULT_HASH_ALGORITHM,
@@ -16,6 +17,7 @@ import {
     retrieveSignatureAlgorithm,
 } from "./SAMLProviderOptions.js";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { RadioOption } from "#elements/forms/Radio";
 import type { SearchSelectChangeEvent } from "#elements/forms/SearchSelect/events";
 
@@ -321,7 +323,11 @@ export function renderForm({
                     required
                     name="defaultNameIdPolicy"
                 >
-                    <select class="pf-c-form-control">
+                    <select
+                        ${menuSelect()}
+                        data-testid="SAMLProviderFormForm-select-1"
+                        class="pf-c-form-control"
+                    >
                         <option
                             value=${SAMLNameIDPolicyEnum.UrnOasisNamesTcSaml20NameidFormatPersistent}
                             ?selected=${
@@ -380,7 +386,11 @@ export function renderForm({
                     required
                     name="digestAlgorithm"
                 >
-                    <select class="pf-c-form-control">
+                    <select
+                        ${menuSelect()}
+                        data-testid="SAMLProviderFormForm-select-2"
+                        class="pf-c-form-control"
+                    >
                         ${digestAlgorithmOptions.map(
                             (opt) => html`
                                 <option
@@ -402,7 +412,11 @@ export function renderForm({
                     required
                     name="signatureAlgorithm"
                 >
-                    <select class="pf-c-form-control">
+                    <select
+                        ${menuSelect()}
+                        data-testid="SAMLProviderFormForm-select-3"
+                        class="pf-c-form-control"
+                    >
                         ${availableHashes.map((hash) => {
                             const algorithmValue = retrieveSignatureAlgorithm(keyType, hash);
 

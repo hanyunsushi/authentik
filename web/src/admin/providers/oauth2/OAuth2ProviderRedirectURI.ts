@@ -1,8 +1,10 @@
-import "#admin/providers/oauth2/OAuth2ProviderRedirectURI";
 import PFFormControl from "@patternfly/patternfly/components/FormControl/form-control.css";
+import "#admin/providers/oauth2/OAuth2ProviderRedirectURI";
+
 import PFInputGroup from "@patternfly/patternfly/components/InputGroup/input-group.css";
 
 import { AKControlElement } from "#elements/ControlElement";
+import { menuSelect } from "#elements/forms/menuSelect";
 import { LitPropertyRecord } from "#elements/types";
 import { ifPresent } from "#elements/utils/attributes";
 
@@ -65,6 +67,8 @@ export class OAuth2ProviderRedirectURI extends AKControlElement<RedirectURI> {
 
         return html`<div class="pf-c-input-group">
             <select
+                ${menuSelect()}
+                data-testid="OAuth2ProviderRedirectURI-select-1"
                 name="matchingMode"
                 class="pf-c-form-control ak-form-control"
                 @change=${onChange}
@@ -83,6 +87,8 @@ export class OAuth2ProviderRedirectURI extends AKControlElement<RedirectURI> {
                 </option>
             </select>
             <select
+                ${menuSelect()}
+                data-testid="OAuth2ProviderRedirectURI-select-2"
                 name="redirectUriType"
                 class="pf-c-form-control ak-form-control"
                 @change=${onChange}

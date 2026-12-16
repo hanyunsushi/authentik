@@ -8,9 +8,12 @@
     --ak-first-text: oklch(21% 0 0);
     --ak-first-text-2: oklch(37% 0 0);
     --ak-first-text-3: oklch(55.6% 0 0);
-    --ak-first-accent: #0088ff;
+    --ak-first-accent: #000;
+    --ak-first-icon-accent: #0088ff;
+    --ak-first-action: #000;
+    --ak-first-action-hover: #292929;
     --ak-first-accent-hover: color-mix(in srgb, var(--ak-first-accent) 84%, white);
-    --ak-first-info-bg: color-mix(in srgb, var(--ak-first-accent) 15%, var(--ak-first-bg));
+    --ak-first-info-bg: #ededed;
     --ak-first-success: #34c759;
     --ak-first-success-text: var(--ak-first-success);
     --ak-first-warning: #ff8d28;
@@ -25,7 +28,7 @@
     --ak-first-button-height: 32px;
     --ak-first-header-height: 64px;
     --ak-first-sidebar-width: 264px;
-    --ak-first-body: "Inter", "Resource Han Rounded CN", system-ui, sans-serif;
+    --ak-first-body: "Inter", "IBM Plex Sans SC", system-ui, sans-serif;
     --ak-first-heading: "Fraunces", "Source Han Serif SC", serif;
     --ak-first-mono: "Courier Prime", "Courier New", monospace;
     --ak-first-ease: cubic-bezier(0.2, 0.75, 0.2, 1);
@@ -93,6 +96,8 @@
 /* 展示信息模块：沿用现有主题选择，深色模式使用同一中性层级与交互语义。 */
 html[data-theme="dark"] {
     --ak-first-bg: #171719;
+    --ak-first-accent: #f5f5f7;
+    --ak-first-info-bg: #353538;
     --ak-first-card: #222225;
     --ak-first-hover: #303034;
     --ak-first-border: #353538;

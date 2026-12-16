@@ -1,3 +1,4 @@
+import { aki } from "#common/api/client";
 import "#components/ak-file-search-input";
 import "#components/ak-slug-input";
 import "#components/ak-text-input";
@@ -5,8 +6,8 @@ import "#components/ak-switch-input";
 import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/Radio";
-import { aki } from "#common/api/client";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { ModelForm } from "#elements/forms/ModelForm";
 import { WithCapabilitiesConfig } from "#elements/mixins/capabilities";
 
@@ -88,7 +89,13 @@ export class FlowForm extends WithCapabilitiesConfig(ModelForm<Flow, string>) {
                     msg("Designation"),
                 )}
 
-                <select id="designation" class="pf-c-form-control" required>
+                <select
+                    ${menuSelect()}
+                    data-testid="FlowForm-select-1"
+                    id="designation"
+                    class="pf-c-form-control"
+                    required
+                >
                     <option value="" ?selected=${!this.instance?.designation}>
                         ${msg("Select a designation...")}
                     </option>
@@ -158,7 +165,13 @@ export class FlowForm extends WithCapabilitiesConfig(ModelForm<Flow, string>) {
                     msg("Authentication"),
                 )}
 
-                <select id="authentication" class="pf-c-form-control" required>
+                <select
+                    ${menuSelect()}
+                    data-testid="FlowForm-select-2"
+                    id="authentication"
+                    class="pf-c-form-control"
+                    required
+                >
                     <option
                         value=${AuthenticationEnum.None}
                         ?selected=${this.instance?.authentication === AuthenticationEnum.None}
@@ -297,7 +310,13 @@ export class FlowForm extends WithCapabilitiesConfig(ModelForm<Flow, string>) {
                             },
                             msg("Layout"),
                         )}
-                        <select id="layout" class="pf-c-form-control" required>
+                        <select
+                            ${menuSelect()}
+                            data-testid="FlowForm-select-3"
+                            id="layout"
+                            class="pf-c-form-control"
+                            required
+                        >
                             <option
                                 value=${FlowLayoutEnum.Stacked}
                                 ?selected=${this.instance?.layout === FlowLayoutEnum.Stacked}

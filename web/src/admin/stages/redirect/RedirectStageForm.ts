@@ -1,7 +1,9 @@
+import { aki } from "#common/api/client";
 import "#components/ak-switch-input";
 import "#components/ak-text-input";
 import "#elements/forms/HorizontalFormElement";
-import { aki } from "#common/api/client";
+
+import { menuSelect } from "#elements/forms/menuSelect";
 
 import { AKFlowSearch } from "#admin/common/ak-flow-search/AKFlowSearch";
 import { BaseStageForm } from "#admin/stages/BaseStageForm";
@@ -64,6 +66,8 @@ export class RedirectStageForm extends BaseStageForm<RedirectStage> {
                 <div class="pf-c-form">
                     <ak-form-element-horizontal label=${msg("Mode")} required name="mode">
                         <select
+                            ${menuSelect()}
+                            data-testid="RedirectStageForm-select-1"
                             class="pf-c-form-control"
                             @change=${(ev: Event) => {
                                 const target = ev.target as HTMLSelectElement;

@@ -1,11 +1,12 @@
+import { aki } from "#common/api/client";
 import "#components/ak-secret-text-input";
 import "#components/ak-text-input";
 import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/Radio";
 import "#components/ak-switch-input";
-import { aki } from "#common/api/client";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { SlottedTemplateResult } from "#elements/types";
 
 import { AKFlowSearch } from "#admin/common/ak-flow-search/AKFlowSearch";
@@ -224,6 +225,8 @@ export class AuthenticatorEmailStageForm extends BaseStageForm<AuthenticatorEmai
                     </ak-form-element-horizontal>
                     <ak-form-element-horizontal label=${msg("Template")} name="template">
                         <select
+                            ${menuSelect()}
+                            data-testid="AuthenticatorEmailStageForm-select-1"
                             class="pf-c-form-control"
                             ?disabled=${!this.templates || this.templates.length === 0}
                         >

@@ -1,3 +1,4 @@
+import { aki } from "#common/api/client";
 import "#components/ak-text-input";
 import "#components/ak-number-input";
 import "#components/ak-secret-text-input";
@@ -5,9 +6,9 @@ import "#components/ak-switch-input";
 import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/Alert";
-import { aki } from "#common/api/client";
 
 import { Level } from "#elements/Alert";
+import { menuSelect } from "#elements/forms/menuSelect";
 import { SlottedTemplateResult } from "#elements/types";
 
 import { AKLabel } from "#components/ak-label";
@@ -138,6 +139,8 @@ export class CaptchaStageForm extends BaseStageForm<CaptchaStage> {
                 msg("Provider Type"),
             )}
             <select
+                ${menuSelect()}
+                data-testid="CaptchaStageForm-select-1"
                 id="captcha-provider-type"
                 class="pf-c-form-control"
                 @change=${this.#providerChangeListener}
@@ -348,7 +351,12 @@ export class CaptchaStageForm extends BaseStageForm<CaptchaStage> {
                     label=${msg("Request Content Type")}
                     name="requestContentType"
                 >
-                    <select class="pf-c-form-control" name="requestContentType">
+                    <select
+                        ${menuSelect()}
+                        data-testid="CaptchaStageForm-select-2"
+                        class="pf-c-form-control"
+                        name="requestContentType"
+                    >
                         ${CAPTCHA_REQUEST_CONTENT_TYPES.map(
                             (type) =>
                                 html`<option

@@ -1,6 +1,7 @@
+import PFAlert from "@patternfly/patternfly/components/Alert/alert.css";
 import "#elements/Divider";
 import "#flow/components/ak-flow-card";
-import PFAlert from "@patternfly/patternfly/components/Alert/alert.css";
+
 import PFButton from "@patternfly/patternfly/components/Button/button.css";
 import PFCheck from "@patternfly/patternfly/components/Check/check.css";
 import PFContent from "@patternfly/patternfly/components/Content/content.css";
@@ -10,6 +11,7 @@ import PFInputGroup from "@patternfly/patternfly/components/InputGroup/input-gro
 import PFLogin from "@patternfly/patternfly/components/Login/login.css";
 import PFTitle from "@patternfly/patternfly/components/Title/title.css";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { WithCapabilitiesConfig } from "#elements/mixins/capabilities";
 import { SlottedTemplateResult } from "#elements/types";
 
@@ -224,7 +226,12 @@ ${prompt.initialValue}</textarea>`;
             case PromptTypeEnum.AlertDanger:
                 return this.renderPromptAlert(prompt, "danger", "fa-exclamation-circle");
             case PromptTypeEnum.Dropdown:
-                return html`<select class="pf-c-form-control" name="${prompt.fieldKey}">
+                return html`<select
+                    ${menuSelect()}
+                    data-testid="PromptStage-select-1"
+                    class="pf-c-form-control"
+                    name="${prompt.fieldKey}"
+                >
                     ${prompt.choices?.map((choice) => {
                         return html`<option
                             value="${choice.value}"

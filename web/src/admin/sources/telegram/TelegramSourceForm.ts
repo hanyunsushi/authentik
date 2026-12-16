@@ -1,12 +1,14 @@
+import { propertyMappingsProvider, propertyMappingsSelector } from "./TelegramSourceFormHelpers.js";
 import "#components/ak-slug-input";
 import "#components/ak-text-input";
 import "#components/ak-secret-text-input";
 import "#elements/forms/Radio";
 import "#elements/ak-dual-select/ak-dual-select-dynamic-selected-provider";
 import "#components/ak-switch-input";
-import { propertyMappingsProvider, propertyMappingsSelector } from "./TelegramSourceFormHelpers.js";
 
 import { aki } from "#common/api/client";
+
+import { menuSelect } from "#elements/forms/menuSelect";
 
 import { policyEngineModes } from "#admin/policies/PolicyEngineModes";
 import { BaseSourceForm } from "#admin/sources/BaseSourceForm";
@@ -75,7 +77,11 @@ export class TelegramSourceForm extends BaseSourceForm<TelegramSource> {
                 required
                 name="userMatchingMode"
             >
-                <select class="pf-c-form-control">
+                <select
+                    ${menuSelect()}
+                    data-testid="TelegramSourceForm-select-1"
+                    class="pf-c-form-control"
+                >
                     <option
                         value=${UserMatchingModeEnum.Identifier}
                         ?selected=${

@@ -4,6 +4,7 @@ import { applyLocaleChange } from "#common/ui/locale/persist";
 
 import { AKElement } from "#elements/Base";
 import { listen } from "#elements/decorators/listen";
+import { menuSelect } from "#elements/forms/menuSelect";
 import Styles from "#elements/locale/ak-locale-select.css";
 import { LocaleOptions } from "#elements/locale/utils";
 import { WithCapabilitiesConfig } from "#elements/mixins/capabilities";
@@ -182,6 +183,8 @@ export class AKLocaleSelect extends WithLocale(WithCapabilitiesConfig(AKElement)
                     </svg>
                 </label>
                 <select
+                    ${menuSelect()}
+                    data-testid="ak-locale-select-select-1"
                     ${ref(this.#selectRef)}
                     part="select"
                     id="locale-selector"

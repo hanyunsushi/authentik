@@ -1,13 +1,15 @@
+import PFTitle from "@patternfly/patternfly/components/Title/title.css";
 import "#elements/CodeMirror";
 import "#elements/forms/HorizontalFormElement";
 import "#flow/stages/prompt/PromptStage";
 import "#components/ak-switch-input";
-import PFTitle from "@patternfly/patternfly/components/Title/title.css";
+
 import PFGrid from "@patternfly/patternfly/layouts/Grid/grid.css";
 
 import { aki } from "#common/api/client";
 import { parseAPIResponseError } from "#common/errors/network";
 
+import { menuSelect } from "#elements/forms/menuSelect";
 import { ModelForm } from "#elements/forms/ModelForm";
 import { SlottedTemplateResult } from "#elements/types";
 
@@ -271,6 +273,8 @@ export class PromptForm extends ModelForm<Prompt, string> {
             </ak-form-element-horizontal>
             <ak-form-element-horizontal label=${msg("Type")} required name="type">
                 <select
+                    ${menuSelect()}
+                    data-testid="PromptForm-select-1"
                     class="pf-c-form-control"
                     @change=${() => {
                         this._shouldRefresh = true;

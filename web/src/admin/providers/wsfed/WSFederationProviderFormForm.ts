@@ -1,3 +1,4 @@
+import { menuSelect } from "#elements/forms/menuSelect";
 import "#components/ak-text-input";
 import "#components/ak-radio-input";
 import "#components/ak-switch-input";
@@ -6,6 +7,7 @@ import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/Radio";
 import "#elements/forms/SearchSelect/index";
+
 import type { SearchSelectChangeEvent } from "#elements/forms/SearchSelect/events";
 
 import { AKCertificateSearch } from "#admin/common/AKCertificateSearch";
@@ -192,7 +194,11 @@ export function renderForm({
                     required
                     name="defaultNameIdPolicy"
                 >
-                    <select class="pf-c-form-control">
+                    <select
+                        ${menuSelect()}
+                        data-testid="WSFederationProviderFormForm-select-1"
+                        class="pf-c-form-control"
+                    >
                         ${samlNameIDPolicyAndLabel.map(
                             ([policy, label]) =>
                                 html`<option
@@ -217,7 +223,11 @@ export function renderForm({
                     required
                     name="samlVersion"
                 >
-                    <select class="pf-c-form-control">
+                    <select
+                        ${menuSelect()}
+                        data-testid="WSFederationProviderFormForm-select-2"
+                        class="pf-c-form-control"
+                    >
                         ${samlVersionAndLabel.map(
                             ([version, label]) => html`
                                 <option
@@ -242,7 +252,11 @@ export function renderForm({
                     required
                     name="digestAlgorithm"
                 >
-                    <select class="pf-c-form-control">
+                    <select
+                        ${menuSelect()}
+                        data-testid="WSFederationProviderFormForm-select-3"
+                        class="pf-c-form-control"
+                    >
                         ${digestAlgorithmOptions.map(
                             (opt) => html`
                                 <option
@@ -264,7 +278,11 @@ export function renderForm({
                     required
                     name="signatureAlgorithm"
                 >
-                    <select class="pf-c-form-control">
+                    <select
+                        ${menuSelect()}
+                        data-testid="WSFederationProviderFormForm-select-4"
+                        class="pf-c-form-control"
+                    >
                         ${availableHashes.map((hash) => {
                             const algorithmValue = retrieveSignatureAlgorithm(keyType, hash);
 

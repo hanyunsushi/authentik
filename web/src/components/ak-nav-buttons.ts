@@ -156,7 +156,7 @@ export class NavigationButtons extends WithNotifications(WithSession(AKElement))
         return html`&nbsp;
             <div class="pf-c-page__header-tools">
                 <div class="pf-c-page__header-tools-group">
-                    <ak-action-button class="pf-m-warning pf-m-small" .apiRequest=${onClick}>
+                    <ak-action-button class="pf-m-plain pf-m-small" .apiRequest=${onClick}>
                         ${msg("Stop impersonation")}
                     </ak-action-button>
                 </div>

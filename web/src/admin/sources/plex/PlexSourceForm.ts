@@ -1,3 +1,4 @@
+import { propertyMappingsProvider, propertyMappingsSelector } from "./PlexSourceFormHelpers.js";
 import "#elements/forms/Radio";
 import "#components/ak-file-search-input";
 import "#components/ak-slug-input";
@@ -8,11 +9,12 @@ import "#elements/ak-dual-select/ak-dual-select-provider";
 import "#elements/forms/FormGroup";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/SearchSelect/index";
-import { propertyMappingsProvider, propertyMappingsSelector } from "./PlexSourceFormHelpers.js";
 
 import { aki } from "#common/api/client";
 import { PlexAPIClient, PlexResource, popupCenterScreen } from "#common/helpers/plex";
 import { ascii_letters, digits, randomString } from "#common/utils";
+
+import { menuSelect } from "#elements/forms/menuSelect";
 
 import { iconHelperText, placeholderHelperText } from "#admin/helperText";
 import { policyEngineModes } from "#admin/policies/PolicyEngineModes";
@@ -184,7 +186,11 @@ export class PlexSourceForm extends BaseSourceForm<PlexSource> {
                 required
                 name="userMatchingMode"
             >
-                <select class="pf-c-form-control">
+                <select
+                    ${menuSelect()}
+                    data-testid="PlexSourceForm-select-1"
+                    class="pf-c-form-control"
+                >
                     <option
                         value=${UserMatchingModeEnum.Identifier}
                         ?selected=${
@@ -232,7 +238,11 @@ export class PlexSourceForm extends BaseSourceForm<PlexSource> {
                 required
                 name="groupMatchingMode"
             >
-                <select class="pf-c-form-control">
+                <select
+                    ${menuSelect()}
+                    data-testid="PlexSourceForm-select-2"
+                    class="pf-c-form-control"
+                >
                     <option
                         value=${GroupMatchingModeEnum.Identifier}
                         ?selected=${
