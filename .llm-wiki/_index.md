@@ -20,6 +20,7 @@ updated: 2026-11-06
 
 # 开发
 
+- [2026-12-16 控件与字体双端发布](guides/controls-release-20261216.md)
 - [前端开发入口](guides/development.md)
 - [邀请注册与应用访问](guides/registration.md)
 - [备份与恢复边界](guides/backup-and-restore.md)
