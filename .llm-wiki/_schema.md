@@ -1,7 +1,7 @@
 ---
 title: authentik Wiki Schema
-updated: 2026-11-13
-last_synced_commit: dd141e4912a09905164aee9303deda020f49d947
+updated: 2026-12-17
+last_synced_commit: 427b6da01b115d20d02ae1bc812028a2c0eea179
 commit_policy: committed
 authority_entry: ../agent.md
 ---

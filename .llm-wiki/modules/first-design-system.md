@@ -1,6 +1,6 @@
 ---
 title: 第一设计系统适配
-updated: 2026-11-06
+updated: 2026-12-17
 sources:
   - web/src/styles/first/tokens.css
   - web/src/styles/first/components.css
@@ -17,6 +17,12 @@ sources:
   - web/src/flow/FlowExecutor.ts
   - web/src/stories/FirstDesignSystem.stories.ts
 ---
+
+## 页面加载、占位图与菜单文字
+
+入口 `web/src/elements/router/core/RouterView.ts`。`RouterView` 通过 `ConsoleContext` 登记等待，在进入揭示阶段或断开连接时释放。独立站按实测顶栏和可见视口计算位置。404、应用搜索无结果、向导终态共用 `ak-empty-illustration`。保存中使用 `ak-spinner`。PatternFly 下拉菜单与自定义选择器的面板文字统一为 400。
+
+浅色页面点阵为黑色，按钮内继承文字色。下拉菜单和选择列表内的标签、分组、说明与选中项均为 400，嵌套文字同样适用。触发器按按钮类别使用 400 或 500。SVG 的轮廓和填充状态沿用原组件。
 
 # 样式接入
 

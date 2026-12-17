@@ -1,8 +1,14 @@
 ---
 title: authentik 文档同步状态
-updated: 2026-11-06
-head_commit: 36c4f2768b8fa5fde4beaf88c031f92db18444a3
+updated: 2026-12-17
+head_commit: 427b6da01b115d20d02ae1bc812028a2c0eea179
 ---
+
+## 页面加载、占位图与菜单文字
+
+[设计系统接入](modules/first-design-system.md)记录加载、空状态和下拉菜单实现。发布源码 `427b6da01b115d20d02ae1bc812028a2c0eea179`，Console 版本 `console-20261217-loading-a`。
+
+上游 2026.11.0-rc1。独立预览与线上镜像核对 96 层及配置。生产验证 3,518 个文件，待执行迁移为 0，server 与 worker 健康。独立认证页只验证匿名入口可用。
 
 # 双入口导航发布同步
 
