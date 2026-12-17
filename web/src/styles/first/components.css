@@ -963,3 +963,24 @@ a.pf-c-dropdown__menu-item:is(:hover, :focus-visible) {
     color: var(--ak-first-text);
     text-decoration: none;
 }
+
+/* 下拉菜单：标签、说明与选中项使用正文字重，触发器沿用自身按钮规格。 */
+:is(
+    .pf-c-dropdown__menu,
+    .pf-c-dropdown__menu-item,
+    .pf-c-select__menu,
+    .ak-first-options,
+    [role="menu"],
+    [role="listbox"]
+),
+:is(
+        .pf-c-dropdown__menu,
+        .pf-c-dropdown__menu-item,
+        .pf-c-select__menu,
+        .ak-first-options,
+        [role="menu"],
+        [role="listbox"]
+    )
+    :not(svg, svg *) {
+    font-weight: 400 !important;
+}

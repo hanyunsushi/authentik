@@ -1,3 +1,4 @@
+import "#elements/EmptyIllustration";
 import "#elements/EmptyState";
 import "#user/LibraryApplication/index";
 import "#elements/Tooltip";
@@ -507,7 +508,7 @@ export class LibraryPage extends WithSession(AKElement) {
     protected renderNoAppsFound() {
         return html`<div class="pf-c-empty-state pf-m-full-height" tabindex="-1">
             <div class="pf-c-empty-state__content">
-                <i class="fas fa-cubes pf-c-empty-state__icon" aria-hidden="true"></i>
+                <ak-empty-illustration></ak-empty-illustration>
                 <h3 class="pf-c-title pf-m-lg" id="no-results-title">
                     ${msg("Search returned no results.")}
                 </h3>

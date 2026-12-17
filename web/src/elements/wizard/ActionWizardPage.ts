@@ -1,3 +1,4 @@
+import "#elements/Spinner";
 import PFEmptyState from "@patternfly/patternfly/components/EmptyState/empty-state.css";
 import PFProgressStepper from "@patternfly/patternfly/components/ProgressStepper/progress-stepper.css";
 import PFTitle from "@patternfly/patternfly/components/Title/title.css";
@@ -101,7 +102,7 @@ export class ActionWizardPage extends WizardPage {
         return html`<div class="pf-l-bullseye">
             <div class="pf-c-empty-state pf-m-lg">
                 <div class="pf-c-empty-state__content">
-                    <i class="fas fa-cogs pf-c-empty-state__icon" aria-hidden="true"></i>
+                    <ak-spinner></ak-spinner>
                     <h1 class="pf-c-title pf-m-lg">${this.currentStep?.action.displayName}</h1>
                     <div class="pf-c-empty-state__body">
                         <ol class="pf-c-progress-stepper pf-m-vertical">

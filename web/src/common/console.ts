@@ -22,6 +22,7 @@ export interface ConsoleContext {
     onTopbarActions: (actions: { key: string; label: string; variant?: "primary" }[]) => void;
     onSession?: (session: { authenticated: boolean; isAdmin: boolean; username: string }) => void;
     onNavigation?: (items: ConsoleNavigationItem[]) => void;
+    beginPageLoading?: () => () => void;
     onPageLayout?: (layout: "page" | "content") => void;
     onHeader?: (header: { mounted: boolean; title: string; ready?: boolean }) => void;
     onVersion?: (version: string) => void;

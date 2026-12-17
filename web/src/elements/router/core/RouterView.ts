@@ -12,6 +12,7 @@
 import "#elements/router/Router404";
 import "#elements/EmptyState";
 import "#elements/Spinner";
+import { consoleRuntime } from "#common/console";
 import { PagePreparation, nextPaint, waitForPage } from "#common/page-preparation";
 import { sentryReporting } from "#common/sentry/tracing";
 
@@ -84,19 +85,28 @@ export class RouterView extends AKElement {
 
     @state() private content: SlottedTemplateResult = null;
     @state() private phase: "preparing" | "entering" | "ready" = "preparing";
-    @state() private loaderPosition = { left: "50%", top: "50%" };
+    @state() private loaderPosition = { left: "50%", top: "50%", visibility: "hidden" };
     #preparation?: PagePreparation;
+    #releaseLoading?: () => void;
     #animations: Animation[] = [];
     #positionObserver = new ResizeObserver(() => this.#positionLoader());
+    #header?: Element;
     #positionLoader = () => {
+        if (this.phase !== "preparing" || this.#releaseLoading) return;
         const rect = this.getBoundingClientRect();
-        const left = Math.max(0, rect.left);
-        const right = Math.min(innerWidth, rect.right);
-        const top = Math.max(64, rect.top);
+        const viewport = window.visualViewport;
+        const x = viewport?.offsetLeft ?? 0;
+        const y = viewport?.offsetTop ?? 0;
+        const left = Math.max(x, rect.left);
+        const right = Math.min(x + (viewport?.width ?? innerWidth), rect.right);
+        // 加载反馈：短内容不参与纵向中心计算，扣除真实的常驻顶栏。
+        const top = Math.max(y, this.#header?.getBoundingClientRect().bottom ?? y, rect.top);
+        const bottom = y + (viewport?.height ?? innerHeight);
 
         this.loaderPosition = {
             left: `${(left + right) / 2}px`,
-            top: `${(top + innerHeight) / 2}px`,
+            top: `${(top + bottom) / 2}px`,
+            visibility: right > left && bottom > top ? "visible" : "hidden",
         };
     };
 
@@ -158,7 +168,12 @@ export class RouterView extends AKElement {
         window.addEventListener(RouterNavigateEvent.eventName, this.#onNavigate);
         document.addEventListener("click", this.#clickHandler, { capture: true });
 
+        this.#header = this.closest(".pf-c-page")?.querySelector(".pf-c-page__header") ?? undefined;
+
+        if (this.#header) this.#positionObserver.observe(this.#header);
         this.#positionObserver.observe(this);
+        window.visualViewport?.addEventListener("scroll", this.#positionLoader);
+        window.visualViewport?.addEventListener("resize", this.#positionLoader);
         window.addEventListener("resize", this.#positionLoader);
         window.addEventListener("scroll", this.#positionLoader, { passive: true });
         applyHashRedirect();
@@ -172,7 +187,12 @@ export class RouterView extends AKElement {
 
         this.#preparation?.dispose();
         this.#animations.forEach((animation) => animation.cancel());
+        this.#releaseLoading?.();
+        this.#releaseLoading = undefined;
         this.#positionObserver.disconnect();
+        this.#header = undefined;
+        window.visualViewport?.removeEventListener("scroll", this.#positionLoader);
+        window.visualViewport?.removeEventListener("resize", this.#positionLoader);
         window.removeEventListener("resize", this.#positionLoader);
         window.removeEventListener("scroll", this.#positionLoader);
         super.disconnectedCallback();
@@ -255,6 +275,7 @@ export class RouterView extends AKElement {
         this.dataset.routePhase = "preparing";
         this.setAttribute("aria-busy", "true");
         this.content = null;
+        this.#releaseLoading ??= consoleRuntime()?.context.beginPageLoading?.();
         this.#positionLoader();
 
         try {
@@ -277,6 +298,8 @@ export class RouterView extends AKElement {
 
         if (!valid()) return;
         preparation.dispose();
+        this.#releaseLoading?.();
+        this.#releaseLoading = undefined;
         this.phase = "entering";
         this.dataset.routePhase = "entering";
         // 点阵已移除，内容仍隐藏；下一绘制帧才启动Shift5揭示。
@@ -368,7 +391,7 @@ export class RouterView extends AKElement {
                 ${this.content}
             </div>
             ${
-                this.phase === "preparing"
+                this.phase === "preparing" && !this.#releaseLoading
                     ? html`<div
                           class="ak-route-loader"
                           style=${styleMap(this.loaderPosition)}

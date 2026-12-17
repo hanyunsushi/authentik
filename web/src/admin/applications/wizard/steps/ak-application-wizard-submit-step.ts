@@ -1,3 +1,5 @@
+import "#elements/EmptyIllustration";
+import "#elements/Spinner";
 import "#elements/Divider";
 import PFDescriptionList from "@patternfly/patternfly/components/DescriptionList/description-list.css";
 import PFEmptyState from "@patternfly/patternfly/components/EmptyState/empty-state.css";
@@ -44,7 +46,6 @@ import { match, P } from "ts-pattern";
 import { msg } from "@lit/localize";
 import { css, html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
-import { classMap } from "lit/directives/class-map.js";
 
 const _submitStates = ["reviewing", "running", "submitted"] as const;
 
@@ -289,19 +290,16 @@ export class ApplicationWizardSubmitStep extends ApplicationWizardStep {
             .exhaustive();
     }
 
-    renderInfo(
-        state: string,
-        label: string,
-        icons: string[],
-        extraInfo: SlottedTemplateResult = nothing,
-    ) {
-        const icon = classMap(icons.reduce((acc, icon) => ({ ...acc, [icon]: true }), {}));
-
+    renderInfo(state: string, label: string, extraInfo: SlottedTemplateResult = nothing) {
         return html`<div data-ouid-component-state=${this.state} class="ak-wizard-main-content">
             <div class="pf-l-bullseye">
                 <div class="pf-c-empty-state pf-m-lg">
                     <div class="pf-c-empty-state__content">
-                        <i class="fas ${icon} pf-c-empty-state__icon" aria-hidden="true"></i>
+                        ${
+                            state === "running"
+                                ? html`<ak-spinner></ak-spinner>`
+                                : html`<ak-empty-illustration></ak-empty-illustration>`
+                        }
                         <h1 data-ouia-commit-state=${state} class="pf-c-title pf-m-lg">${label}</h1>
                         ${extraInfo}
                     </div>
@@ -445,20 +443,14 @@ export class ApplicationWizardSubmitStep extends ApplicationWizardStep {
 
         return match([this.state, keys])
             .with(["submitted", P._], () =>
-                this.renderInfo("success", msg("Your application has been saved"), [
-                    "fa-check-circle",
-                    "pf-m-success",
-                ]),
+                this.renderInfo("success", msg("Your application has been saved")),
             )
-            .with(["running", P._], () =>
-                this.renderInfo("running", msg("Saving application..."), ["fa-cogs", "pf-m-info"]),
-            )
+            .with(["running", P._], () => this.renderInfo("running", msg("Saving application...")))
             .with(["reviewing", []], () => this.renderReview(app, provider))
             .with(["reviewing", [P.any, ...P.array()]], () =>
                 this.renderInfo(
                     "error",
                     msg("authentik was unable to complete this process."),
-                    ["fa-times-circle", "pf-m-danger"],
                     this.renderError(),
                 ),
             )
