@@ -178,6 +178,7 @@ describe("ak-router-view", () => {
         body.enqueue(new TextEncoder().encode("{}"));
         body.close();
         await first;
+        expect(await response.text()).toBe("{}");
         await nextPaint();
         await nextPaint();
         expect(view.dataset.routePhase).toBe("preparing");

@@ -2,7 +2,6 @@ import "@goauthentik/core/environment/load/node";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { localeManifestPlugin } from "#bundler/locale-manifest-plugin/node";
 import { mdxPlugin } from "#bundler/mdx-plugin/node";
 import { styleLoaderPlugin } from "#bundler/style-loader-plugin/node";
 import { createBundleDefinitions } from "#bundler/utils/node";
@@ -47,7 +46,9 @@ await esbuild.build({
         ".png": "file",
         ".svg": "file",
     },
-    plugins: [mdxPlugin({ root: MonoRepoRoot }), styleLoaderPlugin(), localeManifestPlugin()],
+    // Only standalone HTML preloads locale catalogs through dist/manifest.json.
+    // Console imports its chunks directly, including when building in an isolated directory.
+    plugins: [mdxPlugin({ root: MonoRepoRoot }), styleLoaderPlugin()],
 });
 
 // 微前端样式隔离：Shadow DOM保留原生样式；文档规则只作用于本应用挂载槽与浮层槽。

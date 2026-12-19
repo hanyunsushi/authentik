@@ -52,8 +52,18 @@ export class PagePreparationMiddleware implements Middleware {
         if (!this.#requests.has(context.init)) return context.response;
 
         try {
-            // 生成客户端仍读取原响应；clone消耗完成后才算网络与响应体终态。
-            await context.response.clone().arrayBuffer();
+            // 加载反馈：读完副本再放行，逐块丢弃，避免额外拼接整个响应体。
+            const reader = context.response.clone().body?.getReader();
+
+            if (reader) {
+                try {
+                    while (!(await reader.read()).done) {
+                        // The generated client consumes the original response.
+                    }
+                } finally {
+                    reader.releaseLock();
+                }
+            }
         } finally {
             this.#requests.get(context.init)?.();
         }
@@ -72,11 +82,15 @@ export const nextPaint = () =>
 export function routeElements(root: ParentNode): HTMLElement[] {
     const elements: HTMLElement[] = [];
 
-    for (const element of root.querySelectorAll<HTMLElement>("*")) {
-        elements.push(element);
+    function visit(parent: ParentNode) {
+        for (const element of parent.querySelectorAll<HTMLElement>("*")) {
+            elements.push(element);
 
-        if (element.shadowRoot) elements.push(...routeElements(element.shadowRoot));
+            if (element.shadowRoot) visit(element.shadowRoot);
+        }
     }
+
+    visit(root);
 
     return elements;
 }
@@ -110,18 +124,24 @@ export async function waitForPage(root: HTMLElement, preparation: PagePreparatio
 
     while (!signal.aborted) {
         const revision = preparation.revision;
-        const elements = routeElements(root);
+        const updates: Promise<unknown>[] = [];
 
-        await Promise.all(
-            elements.map(
-                (element) =>
-                    (element as HTMLElement & { updateComplete?: Promise<unknown> }).updateComplete,
-            ),
-        );
+        for (const element of routeElements(root)) {
+            const update = (element as HTMLElement & { updateComplete?: Promise<unknown> })
+                .updateComplete;
+
+            if (update) updates.push(update);
+        }
+
+        await Promise.all(updates);
+
+        if (signal.aborted) return;
 
         // 组件绘制动画：等待两次绘制，让首屏模块在同一准备期内完成连续挂载。
         await nextPaint();
         await nextPaint();
+
+        if (signal.aborted) return;
 
         const busy = routeElements(root).some((element) => {
             if (

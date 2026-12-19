@@ -8,6 +8,13 @@
         "src/**/*.comp.ts",
         "./**/*.stories.ts",
         "./tests",
-        "dist-console"
+        // This list overrides tsconfig.json's excludes. Keep generated bundles and
+        // independently compiled workspaces out of repeated type checks.
+        "**/out/**/*",
+        "**/dist/**/*",
+        "dist-console",
+        "storybook-static",
+        "packages/client-ts",
+        "packages/sfe"
     ]
 }
