@@ -43,7 +43,10 @@ describe("ak-diagram", () => {
 
         element.diagram = 'graph TD\nn0["Alpha"]\nn1["Beta"]\nn0 --> n1';
 
-        await vi.waitFor(() => expect(element.observed).toStrictEqual(["svg"]));
+        // The first graph also loads Mermaid and the ELK layout engine on a cold browser.
+        await vi.waitFor(() => expect(element.observed).toStrictEqual(["svg"]), {
+            timeout: 5_000,
+        });
     });
 
     it("invokes diagramUpdated again when the diagram changes", async () => {
