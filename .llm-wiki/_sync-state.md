@@ -1,8 +1,12 @@
 ---
 title: authentik 文档同步状态
-updated: 2026-12-17
-head_commit: 427b6da01b115d20d02ae1bc812028a2c0eea179
+updated: 2026-12-19
+head_commit: 84a795ff2b991652de2a98e58fe7c498fc62b4b3
 ---
+
+## 2026-12-19 优化与生产核验
+
+本机对照和生产使用同一镜像。图表首次加载测试单独为 Mermaid 和 ELK 保留等待时间，SVG 断言不变。383 项测试通过，101 层及运行配置核对一致，生产校验 3,518 份文件，待执行迁移为零。 源码 `84a795ff2b`。 Console 版本 `console-20261219-optimize-a`。 [实现说明](modules/console-microfrontend.md)
 
 ## 页面加载、占位图与菜单文字
 

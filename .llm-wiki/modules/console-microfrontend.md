@@ -1,6 +1,6 @@
 ---
 title: Console 原生 ESM 接入
-updated: 2026-11-06
+updated: 2026-12-19
 sources:
   - web/src/console/microfrontend.ts
   - web/src/console/Interface.ts
@@ -59,3 +59,7 @@ Console导航契约的`iconSvg`字段发布目前原生侧栏正在绘制的路�
 `user/navigation.ts#userNavigation`由原User tabs与Console共同调用，按相同功能开关、capability和license状态提供Applications/Discover/Agents；Settings仍在原顶栏账户入口。Admin继续使用`createAdminSidebarEntries`，保留稳定group key和显式展开默认值，仅根无路径节点为静态分组，嵌套无路径节点仍为披露层级。
 
 `setPath`同时更新可响应的导航路径，详情路由经原AdminRoutes matcher及entry的route-name关联写入可选`activePath`。该字段只标记当前详情属于哪个原列表入口，不改变入口的`path`、权限或路由。Host按项目加前缀、验证并保存该字段，渲染选中面时检查项目归属；匿名/退出撤下详情归属。没有复写原SVG或更换图形体系。Host接口见[Shell合同](/Users/hinaw/console-kreeper/.llm-wiki/architecture/route-and-shell-contract.md#native-detail-selection)。
+
+## 路由准备和独立构建隔离
+
+`web/src/common/page-preparation.ts` 逐块读完响应副本，原响应仍由生成的 API 客户端消费。遍历 Shadow DOM 时复用结果数组，只等待具有更新任务的元素。`web/scripts/build-microfrontend.ts` 使用模块自己的动态导入，不能覆盖独立站的 `dist/manifest.json`。独立站由 `build-web.ts` 写入该清单。`tsconfig.build.json` 要与开发配置一起排除编译产物和独立编译的工作区，避免重复检查已构建文件。
